@@ -1,8 +1,11 @@
+import 'package:evently_app/core/provider/app_config_provider.dart';
 import 'package:evently_app/core/routes/app_routes.dart';
 import 'package:evently_app/core/theme/app_colors.dart';
 import 'package:evently_app/core/theme/app_theme.dart';
+import 'package:evently_app/ui/setup/setup_screen.dart';
 import 'package:evently_app/ui/splash/splash_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 void main() {
   runApp(const MyApp());
@@ -14,11 +17,21 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Evently App',
-      theme: AppTheme(DarkColors()).theme,
-      routes: {AppRoutes.splash: (_) => SplashScreen()},
-      initialRoute: AppRoutes.splash,
+    return ChangeNotifierProvider<AppConfigProvider>(
+      create: (context) => AppConfigProvider(),
+      child: Consumer<AppConfigProvider>(
+        builder: (context, provider, _) => MaterialApp(
+          title: 'Evently App',
+          themeMode: provider.themeMode,
+          theme: AppTheme(LightColors()).theme,
+          darkTheme: AppTheme(DarkColors()).theme,
+          routes: {
+            AppRoutes.splash: (_) => SplashScreen(),
+            AppRoutes.setup: (_) => SetupScreen(),
+          },
+          initialRoute: AppRoutes.splash,
+        ),
+      ),
     );
   }
 }

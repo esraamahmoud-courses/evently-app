@@ -1,3 +1,4 @@
 class AppRoutes {
-  static const splash = "/";
+  static const String splash = "/";
+  static const String setup = "/setup";
 }
