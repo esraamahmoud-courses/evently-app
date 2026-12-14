@@ -18,6 +18,7 @@ class AppTheme {
       onError: appColors.onError,
       surface: appColors.surface,
       onSurface: appColors.onSurface,
+
     ),
 
     textTheme: TextTheme(
@@ -33,17 +34,28 @@ class AppTheme {
       ),
       titleSmall: TextStyle(
         fontSize: 20,
-        color: appColors.onSurface,
+        color: appColors.secondary,
         fontWeight: .bold,
       ),
 
       labelLarge: TextStyle(fontSize: 22, color: appColors.secondary),
       labelMedium: TextStyle(fontSize: 20, color: appColors.secondary),
-      labelSmall: TextStyle(fontSize: 18, color: appColors.primary),
+      labelSmall: TextStyle(fontSize: 18, color: appColors.secondary),
 
       bodyLarge: TextStyle(fontSize: 16, color: appColors.secondary),
       bodyMedium: TextStyle(fontSize: 14, color: appColors.secondary),
       bodySmall: TextStyle(fontSize: 12, color: appColors.secondary),
+    ),
+
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        backgroundColor: appColors.primary,
+        foregroundColor: appColors.onPrimary,
+        textStyle: TextStyle(fontWeight: .w500, fontSize: 20),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        padding: EdgeInsets.all(16),
+        minimumSize: Size(double.infinity, 56),
+      ),
     ),
   );
 }

@@ -18,6 +18,12 @@ abstract class AppColors {
   Color get onSurface;
 
   Brightness get brightness;
+
+  Color get stroke;
+
+  Color get inputs;
+
+  Color get disable;
 }
 
 class LightColors extends AppColors {
@@ -46,6 +52,15 @@ class LightColors extends AppColors {
 
   @override
   Brightness get brightness => Brightness.light;
+
+  @override
+  Color get stroke => Color(0xFFF0F0F0);
+
+  @override
+  Color get inputs => Color(0xFFFFFFFF);
+
+  @override
+  Color get disable => Color(0xFFB9B9B9);
 }
 
 class DarkColors extends AppColors {
@@ -75,4 +90,13 @@ class DarkColors extends AppColors {
 
   @override
   Brightness get brightness => Brightness.dark;
+
+  @override
+  Color get stroke => Color(0xFF002D8F);
+
+  @override
+  Color get inputs => Color(0xFF001440);
+
+  @override
+  Color get disable => Color(0xFFB9B9B9);
 }
