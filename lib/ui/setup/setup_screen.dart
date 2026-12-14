@@ -1,3 +1,4 @@
+import 'package:evently_app/core/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -133,7 +134,12 @@ class SetupScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              FilledButton(onPressed: () {}, child: Text(AppStrings.letStart)),
+              FilledButton(
+                onPressed: () {
+                  Navigator.pushReplacementNamed(context, AppRoutes.onboarding);
+                },
+                child: Text(AppStrings.letStart),
+              ),
             ],
           ),
         ),
@@ -163,170 +169,3 @@ class SetupScreen extends StatelessWidget {
     );
   }
 }
-/* SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            children: [
-              Expanded(
-                child: Column(
-                  spacing: 16,
-                  children: [
-                    Image.asset(
-                      appConfigProvider.isDark
-                          ? AppStrings.imgDarkEvently
-                          : AppStrings.imgLightEvently,
-                      width: size.width * .4,
-                    ),
-                    Image.asset(
-                      appConfigProvider.isDark
-                          ? AppStrings.imgDarkOnBoarding1
-                          : AppStrings.imgLightOnBoarding1,
-                    ),
-                    Text(
-                      AppStrings.setupScreenTitle,
-                      style: Theme.of(context).textTheme.titleSmall,
-                    ),
-                    Text(
-                      AppStrings.setupScreenDescription,
-                      style: Theme.of(context).textTheme.bodyLarge,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          AppStrings.language,
-                          style: Theme.of(context).textTheme.labelSmall,
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          spacing: 8,
-                          children: [
-                            ElevatedButton(
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: Theme.of(context)
-                                    .colorScheme
-                                    .primary,
-                                foregroundColor: Theme.of(context)
-                                    .colorScheme
-                                    .onPrimary,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(16),
-                                ),
-                              ),
-                              onPressed: () {
-                                appConfigProvider.changeTheme(ThemeMode.light);
-                              },
-                              child: Text(
-                                AppStrings.english,
-                                style: Theme.of(context).textTheme.bodyMedium,
-                              ),
-                            ),
-                            ElevatedButton(
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: Theme.of(context)
-                                    .colorScheme
-                                    .primary,
-                                foregroundColor: Theme.of(context)
-                                    .colorScheme
-                                    .onPrimary,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(16),
-                                ),
-                              ),
-                              onPressed: () {
-                                appConfigProvider.changeTheme(ThemeMode.dark);
-                              },
-                              child: Text(
-                                AppStrings.arabic,
-                                style: Theme.of(context).textTheme.bodyMedium,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          AppStrings.theme,
-                          style: Theme.of(context).textTheme.labelSmall,
-                        ),
-                        Expanded(
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            spacing: 8,
-                            children: [
-                              ElevatedButton(
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: Theme.of(context)
-                                      .colorScheme
-                                      .primary,
-                                  foregroundColor: Theme.of(context)
-                                      .colorScheme
-                                      .onPrimary,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(16),
-                                  ),
-                                ),
-                                onPressed: () {
-                                  appConfigProvider.changeTheme(
-                                    ThemeMode.light,
-                                  );
-                                },
-                                child: Icon(Icons.light_mode),
-                              ),
-                              ElevatedButton(
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: Theme.of(context)
-                                      .colorScheme
-                                      .primary,
-                                  foregroundColor: Theme.of(context)
-                                      .colorScheme
-                                      .onPrimary,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(16),
-                                  ),
-                                ),
-                                onPressed: () {
-                                  appConfigProvider.changeTheme(ThemeMode.dark);
-                                },
-                                child: Icon(Icons.dark_mode),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              Row(
-                children: [
-                  Expanded(
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Theme.of(context).colorScheme.primary,
-                        foregroundColor: Theme.of(context)
-                            .colorScheme
-                            .onPrimary,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                      ),
-
-                      onPressed: () {},
-                      child: Padding(
-                        padding: const EdgeInsets.all(16.0),
-                        child: Text(AppStrings.letStart),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-* */

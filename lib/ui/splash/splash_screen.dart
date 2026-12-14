@@ -29,24 +29,27 @@ class _SplashScreenState extends State<SplashScreen> {
     return Scaffold(
       body: Center(
         child: SafeArea(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Expanded(
-                child: Center(
-                  child: Image.asset(
-                    appConfigProvider.isDark
-                        ? AppStrings.imgDarkEvently
-                        : AppStrings.imgLightEvently,
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Expanded(
+                  child: Center(
+                    child: Image.asset(
+                      appConfigProvider.isDark
+                          ? AppStrings.imgDarkEvently
+                          : AppStrings.imgLightEvently,
+                    ),
                   ),
                 ),
-              ),
-              Image.asset(
-                appConfigProvider.isDark
-                    ? AppStrings.imgDarkBranding
-                    : AppStrings.imgLightBranding,
-              ),
-            ],
+                Image.asset(
+                  appConfigProvider.isDark
+                      ? AppStrings.imgDarkBranding
+                      : AppStrings.imgLightBranding,
+                ),
+              ],
+            ),
           ),
         ),
       ),

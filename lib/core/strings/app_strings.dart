@@ -28,4 +28,8 @@ class AppStrings {
   static const String arabic = "Arabic";
 
   static const String letStart = "Let’s start";
+
+  static const String next = "Next";
+  static const String getStarted = "Get Started";
+  static const String skip = "Skip";
 }
