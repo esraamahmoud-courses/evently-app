@@ -1,3 +1,4 @@
+import 'package:evently_app/core/l10n/app_localizations.dart';
 import 'package:evently_app/core/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -12,135 +13,140 @@ class SetupScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     AppConfigProvider provider = Provider.of<AppConfigProvider>(context);
-
+    AppLocalizations localizations = AppLocalizations.of(context)!;
     return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            crossAxisAlignment: .start,
-            spacing: 16,
-            children: [
-              Center(
-                child: Image.asset(
-                  provider.isDark
-                      ? AppStrings.imgDarkEvently
-                      : AppStrings.imgLightEvently,
-                  width: context.width * .4,
+      body: Directionality(
+        textDirection: TextDirection.ltr,
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 16,
+              children: [
+                Center(
+                  child: Image.asset(
+                    provider.isDark
+                        ? AppStrings.imgDarkEvently
+                        : AppStrings.imgLightEvently,
+                    width: context.width * .4,
+                  ),
                 ),
-              ),
-              Expanded(
-                child: Image.asset(
-                  provider.isDark
-                      ? AppStrings.imgDarkOnBoarding1
-                      : AppStrings.imgLightOnBoarding1,
-                  height: double.infinity,
-                ),
-              ),
-              Text(
-                AppStrings.setupScreenTitle,
-                style: context.titleMedium?.copyWith(
-                  color: context.colors.onSurface,
-                ),
-              ),
-              Text(AppStrings.setupScreenDescription, style: context.bodyLarge),
-              Row(
-                spacing: 8,
-                children: [
-                  Text(
-                    AppStrings.language,
-                    style: context.labelSmall?.copyWith(
-                      color: provider.isDark
-                          ? Colors.white
-                          : context.colors.primary,
+                Expanded(
+                  child: Center(
+                    child: Image.asset(
+                      provider.isDark
+                          ? AppStrings.imgDarkOnBoarding1
+                          : AppStrings.imgLightOnBoarding1,
+                      height: double.infinity,
                     ),
                   ),
-                  Spacer(),
-                  _selectionShip(
-                    child: Text(
-                      AppStrings.english,
-                      style: context.bodyMedium?.copyWith(
-                        color: !provider.isDark
-                            ? context.colors.onPrimary
-                            : !provider.isDark
-                            ? context.colors.onPrimary
-                            : context.colors.onPrimary,
-                      ),
-                    ),
-                    isSelected: true,
-                    context: context,
-                    onTap: () {},
+                ),
+                Text(
+                  localizations.personalizeYourExperience,
+                  style: context.titleMedium?.copyWith(
+                    color: context.colors.onSurface,
                   ),
-                  _selectionShip(
-                    child: Text(
-                      AppStrings.arabic,
-                      style: context.bodyMedium?.copyWith(
+                ),
+                Text(
+                  localizations.setupScreenDescription,
+                  style: context.bodyLarge,
+                ),
+                Row(
+                  spacing: 8,
+                  children: [
+                    Text(
+                      localizations.language,
+                      style: context.labelSmall?.copyWith(
                         color: provider.isDark
-                            ? context.colors.onPrimary
-                            : provider.isDark
-                            ? context.colors.onPrimary
+                            ? Colors.white
                             : context.colors.primary,
                       ),
                     ),
-                    isSelected: false,
-                    context: context,
-                    onTap: () {},
-                  ),
-                ],
-              ),
-              Row(
-                spacing: 8,
-                children: [
-                  Text(
-                    AppStrings.theme,
-                    style: context.labelSmall?.copyWith(
-                      color: provider.isDark
-                          ? Colors.white
-                          : context.colors.primary,
+                    const Spacer(),
+                    _selectionShip(
+                      child: Text(
+                        localizations.english,
+                        style: context.bodyMedium?.copyWith(
+                          color: provider.isEnglish
+                              ? Colors.white
+                              : context.colors.primary,
+                        ),
+                      ),
+                      isSelected: provider.isEnglish,
+                      context: context,
+                      onTap: () {
+                        provider.changeLanguage("en");
+                      },
                     ),
-                  ),
-                  Spacer(),
-                  _selectionShip(
-                    child: Icon(
-                      Icons.light_mode,
-                      color: !provider.isDark
-                          ? context.colors.onPrimary
-                          : !provider.isDark
-                          ? context.colors.onPrimary
-                          : context.colors.onPrimary,
+                    _selectionShip(
+                      child: Text(
+                        localizations.arabic,
+                        style: context.bodyMedium?.copyWith(
+                          color: !provider.isEnglish
+                              ? Colors.white
+                              : context.colors.primary,
+                        ),
+                      ),
+                      isSelected: !provider.isEnglish,
+                      context: context,
+                      onTap: () {
+                        provider.changeLanguage("ar");
+                      },
                     ),
-                    isSelected: !provider.isDark,
-                    context: context,
-                    onTap: () {
-                      provider.changeTheme(ThemeMode.light);
-                    },
-                  ),
-
-                  _selectionShip(
-                    child: Icon(
-                      Icons.dark_mode,
-                      color: provider.isDark
-                          ? context.colors.onPrimary
-                          : provider.isDark
-                          ? context.colors.onPrimary
-                          : context.colors.primary,
+                  ],
+                ),
+                Row(
+                  spacing: 8,
+                  children: [
+                    Text(
+                      localizations.theme,
+                      style: context.labelSmall?.copyWith(
+                        color: provider.isDark
+                            ? Colors.white
+                            : context.colors.primary,
+                      ),
                     ),
-                    isSelected: provider.isDark,
-                    context: context,
-
-                    onTap: () {
-                      provider.changeTheme(ThemeMode.dark);
-                    },
-                  ),
-                ],
-              ),
-              FilledButton(
-                onPressed: () {
-                  Navigator.pushReplacementNamed(context, AppRoutes.onboarding);
-                },
-                child: Text(AppStrings.letStart),
-              ),
-            ],
+                    const Spacer(),
+                    _selectionShip(
+                      child: Icon(
+                        Icons.light_mode,
+                        color: !provider.isDark
+                            ? context.colors.onPrimary
+                            : context.colors.onPrimary,
+                      ),
+                      isSelected: !provider.isDark,
+                      context: context,
+                      onTap: () {
+                        provider.changeTheme(ThemeMode.light);
+                      },
+                    ),
+                    _selectionShip(
+                      child: Icon(
+                        Icons.dark_mode,
+                        color: provider.isDark
+                            ? context.colors.onPrimary
+                            : context.colors.primary,
+                      ),
+                      isSelected: provider.isDark,
+                      context: context,
+                      onTap: () {
+                        provider.changeTheme(ThemeMode.dark);
+                      },
+                    ),
+                  ],
+                ),
+                FilledButton(
+                  onPressed: () {
+                    Navigator.pushReplacementNamed(
+                      context,
+                      AppRoutes.onboarding,
+                    );
+                  },
+                  child: Text(localizations.letsStart),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -156,7 +162,7 @@ class SetupScreen extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
         decoration: BoxDecoration(
           color: isSelected ? context.colors.primary : Colors.transparent,
           borderRadius: BorderRadius.circular(8),

@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "appName": "Evently",
+  "personalizeYourExperience": "Personalize Your Experience",
+  "setupScreenDescription": "Choose your preferred theme and language to get started with a comfortable, tailored experience that suits your style.",
+  "language": "Language",
+  "english": "English",
+  "arabic": "Arabic",
+  "theme": "Theme",
+  "letsStart": "Let's start",
+  "skip": "Skip",
+  "findEventsTitle": "Find Events That Inspire You",
+  "findEventsDescription": "Dive into a world of events crafted to fit your unique interests. Whether you're into live music, art workshops, professional networking, or simply discovering new experiences, we have something for everyone. Our curated recommendations will help you explore, connect, and make the most of every opportunity around you.",
+  "next": "Next"
+}

@@ -6,7 +6,10 @@ import 'package:evently_app/ui/onboarding/onboarding_screen.dart';
 import 'package:evently_app/ui/setup/setup_screen.dart';
 import 'package:evently_app/ui/splash/splash_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
+
+import 'core/l10n/app_localizations.dart';
 
 void main() {
   runApp(const MyApp());
@@ -22,10 +25,18 @@ class MyApp extends StatelessWidget {
       create: (context) => AppConfigProvider(),
       child: Consumer<AppConfigProvider>(
         builder: (context, provider, _) => MaterialApp(
+          debugShowCheckedModeBanner: false,
           title: 'Evently App',
           themeMode: provider.themeMode,
           theme: AppTheme(LightColors()).theme,
           darkTheme: AppTheme(DarkColors()).theme,
+          localizationsDelegates: [
+            AppLocalizations.delegate, // Add this line
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          locale: provider.isEnglish ? Locale("en") : Locale("ar"),
+          supportedLocales: AppLocalizations.supportedLocales,
+
           routes: {
             AppRoutes.splash: (_) => SplashScreen(),
             AppRoutes.setup: (_) => SetupScreen(),
