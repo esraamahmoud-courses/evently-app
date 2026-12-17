@@ -1,4 +1,3 @@
-import 'package:evently_app/core/l10n/app_localizations.dart';
 import 'package:evently_app/core/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -13,7 +12,6 @@ class SetupScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     AppConfigProvider provider = Provider.of<AppConfigProvider>(context);
-    AppLocalizations localizations = AppLocalizations.of(context)!;
     return Scaffold(
       body: Directionality(
         textDirection: TextDirection.ltr,
@@ -43,20 +41,20 @@ class SetupScreen extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  localizations.personalizeYourExperience,
+                  context.localizations.personalizeYourExperience,
                   style: context.titleMedium?.copyWith(
                     color: context.colors.onSurface,
                   ),
                 ),
                 Text(
-                  localizations.setupScreenDescription,
+                  context.localizations.setupScreenDescription,
                   style: context.bodyLarge,
                 ),
                 Row(
                   spacing: 8,
                   children: [
                     Text(
-                      localizations.language,
+                      context.localizations.language,
                       style: context.labelSmall?.copyWith(
                         color: provider.isDark
                             ? Colors.white
@@ -66,7 +64,7 @@ class SetupScreen extends StatelessWidget {
                     const Spacer(),
                     _selectionShip(
                       child: Text(
-                        localizations.english,
+                        context.localizations.english,
                         style: context.bodyMedium?.copyWith(
                           color: provider.isEnglish
                               ? Colors.white
@@ -81,7 +79,7 @@ class SetupScreen extends StatelessWidget {
                     ),
                     _selectionShip(
                       child: Text(
-                        localizations.arabic,
+                        context.localizations.arabic,
                         style: context.bodyMedium?.copyWith(
                           color: !provider.isEnglish
                               ? Colors.white
@@ -100,7 +98,7 @@ class SetupScreen extends StatelessWidget {
                   spacing: 8,
                   children: [
                     Text(
-                      localizations.theme,
+                      context.localizations.theme,
                       style: context.labelSmall?.copyWith(
                         color: provider.isDark
                             ? Colors.white
@@ -143,7 +141,7 @@ class SetupScreen extends StatelessWidget {
                       AppRoutes.onboarding,
                     );
                   },
-                  child: Text(localizations.letsStart),
+                  child: Text(context.localizations.letsStart),
                 ),
               ],
             ),

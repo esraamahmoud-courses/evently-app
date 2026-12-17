@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../l10n/app_localizations.dart';
+import '../provider/app_config_provider.dart';
 
 extension ContextExtension on BuildContext {
   TextStyle? get titleLarge => Theme.of(this).textTheme.titleLarge;
@@ -24,4 +28,8 @@ extension ContextExtension on BuildContext {
   double get height => MediaQuery.of(this).size.height;
 
   ColorScheme get colors => Theme.of(this).colorScheme;
+
+  AppLocalizations get localizations => AppLocalizations.of(this)!;
+
+  AppConfigProvider get provider => Provider.of<AppConfigProvider>(this);
 }

@@ -32,4 +32,7 @@ class AppStrings {
   static const String next = "Next";
   static const String getStarted = "Get Started";
   static const String skip = "Skip";
+
+  static const String imgEyeSlash = "$imagePath/eye-slash.png";
+  static const String imgGoogle = "$imagePath/google.png";
 }

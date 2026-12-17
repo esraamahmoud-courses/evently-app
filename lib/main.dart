@@ -2,6 +2,7 @@ import 'package:evently_app/core/provider/app_config_provider.dart';
 import 'package:evently_app/core/routes/app_routes.dart';
 import 'package:evently_app/core/theme/app_colors.dart';
 import 'package:evently_app/core/theme/app_theme.dart';
+import 'package:evently_app/ui/login/login_screen.dart';
 import 'package:evently_app/ui/onboarding/onboarding_screen.dart';
 import 'package:evently_app/ui/setup/setup_screen.dart';
 import 'package:evently_app/ui/splash/splash_screen.dart';
@@ -41,6 +42,7 @@ class MyApp extends StatelessWidget {
             AppRoutes.splash: (_) => SplashScreen(),
             AppRoutes.setup: (_) => SetupScreen(),
             AppRoutes.onboarding: (_) => OnboardingScreen(),
+            AppRoutes.logIn: (_) => LoginScreen(),
           },
           initialRoute: AppRoutes.splash,
         ),

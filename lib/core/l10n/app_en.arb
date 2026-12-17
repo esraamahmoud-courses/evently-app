@@ -11,5 +11,14 @@
   "skip": "Skip",
   "findEventsTitle": "Find Events That Inspire You",
   "findEventsDescription": "Dive into a world of events crafted to fit your unique interests. Whether you're into live music, art workshops, professional networking, or simply discovering new experiences, we have something for everyone. Our curated recommendations will help you explore, connect, and make the most of every opportunity around you.",
-  "next": "Next"
+  "next": "Next",
+  "email": "Email",
+  "password": "Password",
+  "loginTitle": "Login to your account",
+  "forgetPassword": "Forget Password?",
+  "login": "Login",
+  "signupText": "Don’t have an account ?",
+  "signupButton": "Signup",
+  "or": "Or",
+  "loginWithGoogle": "Login with Google"
 }

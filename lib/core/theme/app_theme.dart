@@ -18,7 +18,6 @@ class AppTheme {
       onError: appColors.onError,
       surface: appColors.surface,
       onSurface: appColors.onSurface,
-
     ),
 
     textTheme: TextTheme(
@@ -56,6 +55,35 @@ class AppTheme {
         padding: EdgeInsets.all(16),
         minimumSize: Size(double.infinity, 56),
       ),
+    ),
+
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: appColors.inputs,
+      contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: appColors.stroke, width: 1),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: appColors.stroke, width: 1),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: appColors.stroke, width: 1),
+      ),
+      errorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: appColors.error, width: 1),
+      ),
+      focusedErrorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: appColors.error, width: 1),
+      ),
+      prefixIconColor: appColors.disable,
+      suffixIconColor: appColors.disable,
+      hintStyle: TextStyle(color: appColors.secondary, fontSize: 16),
     ),
   );
 }

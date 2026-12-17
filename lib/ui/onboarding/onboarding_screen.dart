@@ -1,5 +1,6 @@
 import 'package:carousel_slider_plus/carousel_slider_plus.dart';
 import 'package:evently_app/core/extensions/widget_extension.dart';
+import 'package:evently_app/core/routes/app_routes.dart';
 import 'package:evently_app/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -180,12 +181,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 style: context.bodyLarge,
               ),
               FilledButton(
-                onPressed: () {
-                  _carouselSliderController.nextPage(
-                    duration: const Duration(milliseconds: 300),
-                    curve: Curves.easeInOut,
-                  );
-                },
+                onPressed: currentPage < items.length - 1
+                    ? () {
+                        _carouselSliderController.nextPage(
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.easeInOut,
+                        );
+                      }
+                    : () {
+                        Navigator.pushReplacementNamed(
+                          context,
+                          AppRoutes.logIn,
+                        );
+                      },
                 child: Text(
                   currentPage < items.length - 1
                       ? AppStrings.next
