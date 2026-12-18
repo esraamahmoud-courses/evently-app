@@ -37,7 +37,7 @@ class _SignupScreenState extends State<SignupScreen> {
 
   bool _isLoading = false;
 
-  void _onSignInPressed() async {
+  void _onSignUpPressed() async {
     if (_isLoading) return;
     if (formKey.currentState?.validate() ?? false) {
       setState(() {
@@ -56,7 +56,9 @@ class _SignupScreenState extends State<SignupScreen> {
             content: Text(context.localizations.userCreatedSuccessfully),
           ),
         );
-        Navigator.pushReplacementNamed(context, AppRoutes.logIn);
+        if (user!.emailVerified) {
+          Navigator.pushReplacementNamed(context, AppRoutes.logIn);
+        }
       } catch (e) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -181,7 +183,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 48.verticalSpacing,
                 FilledButton(
                   onPressed: () {
-                    _onSignInPressed();
+                    _onSignUpPressed();
                   },
                   child: _isLoading
                       ? CircularProgressIndicator(color: Colors.white)

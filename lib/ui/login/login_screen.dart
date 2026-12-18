@@ -66,6 +66,29 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
+  void _signWithGoogle() async {
+    try {
+      await AuthService.signInWithGoogle();
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          backgroundColor: Colors.green,
+          content: Text(context.localizations.loginSuccessfully),
+        ),
+      );
+      Navigator.pushReplacementNamed(context, AppRoutes.home);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          backgroundColor: context.colors.error,
+          content: Text(e.toString()),
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -233,7 +256,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
 
-                  onPressed: () {},
+                  onPressed: () {
+                    _signWithGoogle();
+                  },
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     spacing: 16,

@@ -1,6 +1,33 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 class AuthService {
+  static Future<void> _initGoogleSignIn() async {
+    if (_isGoogleSignInInitialized) return;
+    await GoogleSignIn.instance.initialize(
+      serverClientId: '494384326515-hbcluucglsfmlseq4k3gi3hj11d48b68.apps.googleusercontent.com',
+    );
+    _isGoogleSignInInitialized = true;
+  }
+
+  static Future<User?> signInWithGoogle() async {
+    await _initGoogleSignIn();
+
+    final GoogleSignInAccount googleUser = await GoogleSignIn.instance
+        .authenticate();
+
+    final GoogleSignInAuthentication googleAuth = googleUser.authentication;
+
+    final OAuthCredential credential = GoogleAuthProvider.credential(
+      idToken: googleAuth.idToken,
+    );
+
+    final UserCredential userCredential = await FirebaseAuth.instance
+        .signInWithCredential(credential);
+
+    return userCredential.user;
+  }
+
   static Future<User?> registerUserWithEmailAndPassword(
     String email,
     String password,
@@ -12,6 +39,7 @@ class AuthService {
 
     // set user display name
     await userCredential.user?.updateDisplayName(displayName);
+    await userCredential.user?.sendEmailVerification();
 
     // return user
     return userCredential.user;
@@ -30,4 +58,6 @@ class AuthService {
     print(FirebaseAuth.instance.currentUser?.email);
     return FirebaseAuth.instance.currentUser != null;
   }
+
+  static bool _isGoogleSignInInitialized = false;
 }
