@@ -48,16 +48,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get next => 'التالي';
 
   @override
-  String get email => 'البريد الالكتروني';
+  String get hintName => 'ادخل اسمك';
 
   @override
-  String get password => 'كلمة السر';
+  String get hintEmail => 'ادخل بريدك الالكتروني';
+
+  @override
+  String get hintPassword => 'ادخل كلمة المرور';
+
+  @override
+  String get hintConfirmPassword => 'تأكيد كلمة المرور';
+
+  @override
+  String get passwordsNotMatch => 'كلمة المرور غير مطابقة';
 
   @override
   String get loginTitle => 'تسجيل الدخول الي حسابك';
 
   @override
-  String get forgetPassword => 'نسيت كلمة السر؟';
+  String get forgetPassword => 'نسيت كلمة المرور؟';
+
+  @override
+  String get resetPassword => 'استعادة كلمة المرور';
 
   @override
   String get login => 'تسجيل الدخول';
@@ -86,4 +98,22 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get enterValidPassword =>
       'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.';
+
+  @override
+  String get userCreatedSuccessfully => 'User Created Successfully';
+
+  @override
+  String get loginSuccessfully => 'تم تسجيل الدخول بنجاح';
+
+  @override
+  String get signupTitle => 'انشاء حساب جديد';
+
+  @override
+  String get signup => 'انشاء حساب';
+
+  @override
+  String get alreadyHaveAccount => 'لديك حساب ؟';
+
+  @override
+  String get signupWithGoogle => 'التسجيل بواسطة جوجل';
 }

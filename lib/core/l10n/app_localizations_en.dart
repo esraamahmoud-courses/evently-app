@@ -48,16 +48,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get next => 'Next';
 
   @override
-  String get email => 'Email';
+  String get hintName => 'Enter your name';
 
   @override
-  String get password => 'Password';
+  String get hintEmail => 'Enter your email';
+
+  @override
+  String get hintPassword => 'Enter your password';
+
+  @override
+  String get hintConfirmPassword => 'Confirm your password';
+
+  @override
+  String get passwordsNotMatch => 'Passwords do not match';
 
   @override
   String get loginTitle => 'Login to your account';
 
   @override
   String get forgetPassword => 'Forget Password?';
+
+  @override
+  String get resetPassword => 'Reset Password';
 
   @override
   String get login => 'Login';
@@ -85,4 +97,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get enterValidPassword => 'Password must be at least 8 characters';
+
+  @override
+  String get userCreatedSuccessfully => 'User Created Successfully';
+
+  @override
+  String get loginSuccessfully => 'Logged in  Successfully';
+
+  @override
+  String get signupTitle => 'Create your account';
+
+  @override
+  String get signup => 'Sign up';
+
+  @override
+  String get alreadyHaveAccount => 'Already have an account ?';
+
+  @override
+  String get signupWithGoogle => 'Sign up with Google';
 }

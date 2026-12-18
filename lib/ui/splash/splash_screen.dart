@@ -4,6 +4,8 @@ import 'package:evently_app/core/strings/app_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../data/firebase/auth_service.dart';
+
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -16,7 +18,11 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
     Future.delayed(Duration(seconds: 3), () {
-      Navigator.pushReplacementNamed(context, AppRoutes.setup);
+      if (AuthService.isUserLoggedIn()) {
+        Navigator.pushReplacementNamed(context, AppRoutes.signup);
+      } else {
+        Navigator.pushReplacementNamed(context, AppRoutes.setup);
+      }
     });
   }
 
@@ -25,7 +31,6 @@ class _SplashScreenState extends State<SplashScreen> {
     AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(
       context,
     );
-
     return Scaffold(
       body: Center(
         child: SafeArea(

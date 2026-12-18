@@ -21,4 +21,13 @@ class Validators {
     }
     return null;
   }
+
+  static String? validateName(String? input, BuildContext context) {
+    if (input!.isEmpty) {
+      return context.localizations.hintName;
+    } else if (!RegExp(r"^[a-zA-Z\u0600-\u06FF\s'-]{2,50}$").hasMatch(input)) {
+      return context.localizations.hintName;
+    }
+    return null;
+  }
 }

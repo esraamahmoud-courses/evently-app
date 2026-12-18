@@ -170,17 +170,35 @@ abstract class AppLocalizations {
   /// **'Next'**
   String get next;
 
-  /// No description provided for @email.
+  /// No description provided for @hintName.
   ///
   /// In en, this message translates to:
-  /// **'Email'**
-  String get email;
+  /// **'Enter your name'**
+  String get hintName;
 
-  /// No description provided for @password.
+  /// No description provided for @hintEmail.
   ///
   /// In en, this message translates to:
-  /// **'Password'**
-  String get password;
+  /// **'Enter your email'**
+  String get hintEmail;
+
+  /// No description provided for @hintPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get hintPassword;
+
+  /// No description provided for @hintConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your password'**
+  String get hintConfirmPassword;
+
+  /// No description provided for @passwordsNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get passwordsNotMatch;
 
   /// No description provided for @loginTitle.
   ///
@@ -193,6 +211,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Forget Password?'**
   String get forgetPassword;
+
+  /// No description provided for @resetPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Password'**
+  String get resetPassword;
 
   /// No description provided for @login.
   ///
@@ -247,6 +271,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Password must be at least 8 characters'**
   String get enterValidPassword;
+
+  /// No description provided for @userCreatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'User Created Successfully'**
+  String get userCreatedSuccessfully;
+
+  /// No description provided for @loginSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged in  Successfully'**
+  String get loginSuccessfully;
+
+  /// No description provided for @signupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get signupTitle;
+
+  /// No description provided for @signup.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up'**
+  String get signup;
+
+  /// No description provided for @alreadyHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account ?'**
+  String get alreadyHaveAccount;
+
+  /// No description provided for @signupWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up with Google'**
+  String get signupWithGoogle;
 }
 
 class _AppLocalizationsDelegate

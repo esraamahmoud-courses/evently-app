@@ -2,17 +2,25 @@ import 'package:evently_app/core/provider/app_config_provider.dart';
 import 'package:evently_app/core/routes/app_routes.dart';
 import 'package:evently_app/core/theme/app_colors.dart';
 import 'package:evently_app/core/theme/app_theme.dart';
+import 'package:evently_app/ui/forget_password/forget_password.dart';
+import 'package:evently_app/ui/home/home_screen.dart';
 import 'package:evently_app/ui/login/login_screen.dart';
 import 'package:evently_app/ui/onboarding/onboarding_screen.dart';
 import 'package:evently_app/ui/setup/setup_screen.dart';
+import 'package:evently_app/ui/signup/signup_screen.dart';
 import 'package:evently_app/ui/splash/splash_screen.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 
 import 'core/l10n/app_localizations.dart';
+import 'firebase_options.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
   runApp(const MyApp());
 }
 
@@ -43,6 +51,9 @@ class MyApp extends StatelessWidget {
             AppRoutes.setup: (_) => SetupScreen(),
             AppRoutes.onboarding: (_) => OnboardingScreen(),
             AppRoutes.logIn: (_) => LoginScreen(),
+            AppRoutes.signup: (_) => SignupScreen(),
+            AppRoutes.home: (_) => HomeScreen(),
+            AppRoutes.forgetPassword: (_) => ForgetPassword(),
           },
           initialRoute: AppRoutes.splash,
         ),

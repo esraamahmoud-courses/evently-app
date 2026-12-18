@@ -35,4 +35,9 @@ class AppStrings {
 
   static const String imgEyeSlash = "$imagePath/eye-slash.png";
   static const String imgGoogle = "$imagePath/google.png";
+
+  static const String imgLightForgetPassword =
+      "$imagePath/light_forget_password.png";
+  static const String imgDarkForgetPassword =
+      "$imagePath/dark_forget_password.png";
 }

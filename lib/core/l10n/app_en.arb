@@ -12,10 +12,14 @@
   "findEventsTitle": "Find Events That Inspire You",
   "findEventsDescription": "Dive into a world of events crafted to fit your unique interests. Whether you're into live music, art workshops, professional networking, or simply discovering new experiences, we have something for everyone. Our curated recommendations will help you explore, connect, and make the most of every opportunity around you.",
   "next": "Next",
-  "email": "Email",
-  "password": "Password",
+  "hintName": "Enter your name",
+  "hintEmail": "Enter your email",
+  "hintPassword": "Enter your password",
+  "hintConfirmPassword": "Confirm your password",
+  "passwordsNotMatch": "Passwords do not match",
   "loginTitle": "Login to your account",
   "forgetPassword": "Forget Password?",
+  "resetPassword": "Reset Password",
   "login": "Login",
   "signupText": "Don’t have an account ?",
   "signupButton": "Signup",
@@ -24,5 +28,12 @@
   "enterYourEmail": "please enter your email",
   "enterValidEmail": "please enter a valid email",
   "enterYourPassword": "please enter your password",
-  "enterValidPassword": "Password must be at least 8 characters"
+  "enterValidPassword": "Password must be at least 8 characters",
+  "userCreatedSuccessfully":"User Created Successfully",
+  "loginSuccessfully":"Logged in  Successfully",
+  "signupTitle": "Create your account",
+  "signup": "Sign up",
+  "alreadyHaveAccount":"Already have an account ?",
+  "signupWithGoogle": "Sign up with Google"
+
 }

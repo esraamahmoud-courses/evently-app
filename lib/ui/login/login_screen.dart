@@ -1,6 +1,9 @@
 import 'package:evently_app/core/extensions/widget_extension.dart';
+import 'package:evently_app/core/routes/app_routes.dart';
 import 'package:evently_app/core/theme/app_colors.dart';
 import 'package:evently_app/core/utils/validators.dart';
+import 'package:evently_app/data/firebase/auth_service.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/extensions/context_extension.dart';
@@ -24,6 +27,43 @@ class _LoginScreenState extends State<LoginScreen> {
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
+  }
+
+  bool _isLoading = false;
+
+  void _onSignInPressed() async {
+    if (_isLoading) return;
+    if (formKey.currentState?.validate() ?? false) {
+      setState(() {
+        _isLoading = true;
+      });
+      try {
+        User? user = await AuthService.signInWithEmailAndPassword(
+          _emailController.text,
+          _passwordController.text,
+        );
+        if (!mounted) return;
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            backgroundColor: Colors.green,
+            content: Text(context.localizations.loginSuccessfully),
+          ),
+        );
+        Navigator.pushReplacementNamed(context, AppRoutes.home);
+      } catch (e) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            backgroundColor: context.colors.error,
+            content: Text(e.toString()),
+          ),
+        );
+      } finally {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
   }
 
   @override
@@ -59,7 +99,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   validator: (input) =>
                       Validators.validateEmail(input, context),
                   decoration: InputDecoration(
-                    hint: Text(context.localizations.email),
+                    hint: Text(context.localizations.enterYourEmail),
                     prefixIcon: Icon(Icons.email_outlined),
                   ),
                 ),
@@ -71,7 +111,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   validator: (input) =>
                       Validators.validatePassword(input, context),
                   decoration: InputDecoration(
-                    hint: Text(context.localizations.password),
+                    hint: Text(context.localizations.enterYourPassword),
                     prefixIcon: Icon(Icons.lock_outline),
                     suffixIcon: IconButton(
                       onPressed: () {
@@ -93,7 +133,12 @@ class _LoginScreenState extends State<LoginScreen> {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     TextButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigator.pushReplacementNamed(
+                          context,
+                          AppRoutes.forgetPassword,
+                        );
+                      },
                       child: Text(
                         context.localizations.forgetPassword,
                         style: context.bodyMedium!.copyWith(
@@ -109,19 +154,17 @@ class _LoginScreenState extends State<LoginScreen> {
                 48.verticalSpacing,
                 FilledButton(
                   onPressed: () {
-                    if (formKey.currentState!.validate()) {
-                      print("Login");
-                    } else {
-                      print("Not Login");
-                    }
+                    _onSignInPressed();
                   },
-                  child: Text(
-                    context.localizations.login,
-                    style: context.labelMedium!.copyWith(
-                      fontWeight: .w500,
-                      color: Colors.white,
-                    ),
-                  ),
+                  child: _isLoading
+                      ? CircularProgressIndicator(color: Colors.white)
+                      : Text(
+                          context.localizations.login,
+                          style: context.labelMedium!.copyWith(
+                            fontWeight: .w500,
+                            color: Colors.white,
+                          ),
+                        ),
                 ),
                 32.verticalSpacing,
                 Row(
@@ -132,7 +175,12 @@ class _LoginScreenState extends State<LoginScreen> {
                       style: context.bodyMedium,
                     ),
                     TextButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigator.pushReplacementNamed(
+                          context,
+                          AppRoutes.signup,
+                        );
+                      },
                       child: Text(
                         context.localizations.signupButton,
                         style: context.bodyMedium!.copyWith(

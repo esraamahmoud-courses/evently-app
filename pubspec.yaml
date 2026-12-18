@@ -41,6 +41,8 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   intl: any
+  firebase_core: any
+  firebase_auth:
 
 dev_dependencies:
   flutter_test:
