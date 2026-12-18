@@ -20,5 +20,9 @@
   "signupText": "Don’t have an account ?",
   "signupButton": "Signup",
   "or": "Or",
-  "loginWithGoogle": "Login with Google"
+  "loginWithGoogle": "Login with Google",
+  "enterYourEmail": "please enter your email",
+  "enterValidEmail": "please enter a valid email",
+  "enterYourPassword": "please enter your password",
+  "enterValidPassword": "Password must be at least 8 characters"
 }

@@ -20,6 +20,10 @@
   "signupText": "ليس لديك حساب ؟",
   "signupButton": "انشاء حساب",
   "or": "او",
-  "loginWithGoogle": "التسجيل بواسطة جوجل"
+  "loginWithGoogle": "التسجيل بواسطة جوجل",
+  "enterYourEmail": "برجاء ادخال بريدك الالكتروني",
+  "enterValidEmail": "برجاء ادخال بريد الكتروني صحيح",
+  "enterYourPassword": "برجاء ادخال كلمة المرور الخاصة بك",
+  "enterValidPassword": "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل."
 
 }

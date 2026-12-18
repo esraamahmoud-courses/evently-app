@@ -1,164 +1,208 @@
 import 'package:evently_app/core/extensions/widget_extension.dart';
 import 'package:evently_app/core/theme/app_colors.dart';
+import 'package:evently_app/core/utils/validators.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/extensions/context_extension.dart';
 import '../../core/strings/app_strings.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+  bool _obscurePassword = true;
+  GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: ListView(
-            children: [
-              Center(
-                child: Image.asset(
-                  context.provider.isDark
-                      ? AppStrings.imgDarkEvently
-                      : AppStrings.imgLightEvently,
-                  width: context.width * .4,
-                ),
-              ),
-              48.verticalSpacing,
-              Text(
-                context.localizations.loginTitle,
-                style: context.titleLarge?.copyWith(
-                  color: context.colors.primary,
-                ),
-              ),
-              24.verticalSpacing,
-              TextFormField(
-                decoration: InputDecoration(
-                  hint: Text(context.localizations.email),
-                  prefixIcon: Icon(Icons.email_outlined),
-                ),
-              ),
-              16.verticalSpacing,
-              TextFormField(
-                decoration: InputDecoration(
-                  hint: Text(context.localizations.password),
-                  prefixIcon: Icon(Icons.lock_outline),
-                  suffixIcon: Icon(
-                    Icons.remove_red_eye_outlined,
-                    color: context.provider.isDark
-                        ? DarkColors().disable
-                        : LightColors().disable,
+      body: Form(
+        key: formKey,
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: ListView(
+              children: [
+                Center(
+                  child: Image.asset(
+                    context.provider.isDark
+                        ? AppStrings.imgDarkEvently
+                        : AppStrings.imgLightEvently,
+                    width: context.width * .4,
                   ),
                 ),
-              ),
-              8.verticalSpacing,
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  TextButton(
-                    onPressed: () {},
-                    child: Text(
-                      context.localizations.forgetPassword,
-                      style: context.bodyMedium!.copyWith(
-                        fontWeight: .w600,
-                        color: context.colors.primary,
-                        decoration: TextDecoration.underline,
-                        decorationColor: context.colors.primary,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              48.verticalSpacing,
-              FilledButton(
-                onPressed: () {},
-                child: Text(
-                  context.localizations.login,
-                  style: context.labelMedium!.copyWith(
-                    fontWeight: .w500,
-                    color: Colors.white,
+                48.verticalSpacing,
+                Text(
+                  context.localizations.loginTitle,
+                  style: context.titleLarge?.copyWith(
+                    color: context.colors.primary,
                   ),
                 ),
-              ),
-              32.verticalSpacing,
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    context.localizations.signupText,
-                    style: context.bodyMedium,
+                24.verticalSpacing,
+                TextFormField(
+                  // keyboardType: TextInputType.emailAddress,
+                  controller: _emailController,
+                  autovalidateMode: .onUserInteraction,
+                  validator: (input) =>
+                      Validators.validateEmail(input, context),
+                  decoration: InputDecoration(
+                    hint: Text(context.localizations.email),
+                    prefixIcon: Icon(Icons.email_outlined),
                   ),
-                  TextButton(
-                    onPressed: () {},
-                    child: Text(
-                      context.localizations.signupButton,
-                      style: context.bodyMedium!.copyWith(
-                        color: context.colors.primary,
-                        fontWeight: .w600,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              32.verticalSpacing,
-              Row(
-                children: [
-                  Expanded(
-                    child: Divider(
+                ),
+                16.verticalSpacing,
+                TextFormField(
+                  controller: _passwordController,
+                  obscureText: _obscurePassword,
+                  autovalidateMode: .onUserInteraction,
+                  validator: (input) =>
+                      Validators.validatePassword(input, context),
+                  decoration: InputDecoration(
+                    hint: Text(context.localizations.password),
+                    prefixIcon: Icon(Icons.lock_outline),
+                    suffixIcon: IconButton(
+                      onPressed: () {
+                        setState(() {
+                          _obscurePassword = !_obscurePassword;
+                        });
+                      },
+                      icon: _obscurePassword
+                          ? Icon(Icons.visibility_off_outlined)
+                          : Icon(Icons.visibility_outlined),
                       color: context.provider.isDark
-                          ? DarkColors().stroke
-                          : LightColors().stroke,
+                          ? DarkColors().disable
+                          : LightColors().disable,
                     ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                    child: Text(
-                      context.localizations.or,
-                      style: context.bodyLarge!.copyWith(
-                        color: context.colors.primary,
-                        fontWeight: .w500,
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    child: Divider(
-                      color: context.provider.isDark
-                          ? DarkColors().stroke
-                          : LightColors().stroke,
-                    ),
-                  ),
-                ],
-              ),
-              24.verticalSpacing,
-              FilledButton(
-                style: FilledButton.styleFrom(
-                  backgroundColor: context.provider.isDark
-                      ? DarkColors().inputs
-                      : LightColors().inputs,
-                  side: BorderSide(
-                    color: context.provider.isDark
-                        ? DarkColors().stroke
-                        : LightColors().stroke,
                   ),
                 ),
-
-                onPressed: () {},
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  spacing: 16,
+                8.verticalSpacing,
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    Image.asset(AppStrings.imgGoogle, width: 24),
-                    Text(
-                      context.localizations.loginWithGoogle,
-                      style: context.labelSmall!.copyWith(
-                        fontWeight: .w500,
-                        color: context.colors.primary,
+                    TextButton(
+                      onPressed: () {},
+                      child: Text(
+                        context.localizations.forgetPassword,
+                        style: context.bodyMedium!.copyWith(
+                          fontWeight: .w600,
+                          color: context.colors.primary,
+                          decoration: TextDecoration.underline,
+                          decorationColor: context.colors.primary,
+                        ),
                       ),
                     ),
                   ],
                 ),
-              ),
-            ],
+                48.verticalSpacing,
+                FilledButton(
+                  onPressed: () {
+                    if (formKey.currentState!.validate()) {
+                      print("Login");
+                    } else {
+                      print("Not Login");
+                    }
+                  },
+                  child: Text(
+                    context.localizations.login,
+                    style: context.labelMedium!.copyWith(
+                      fontWeight: .w500,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+                32.verticalSpacing,
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      context.localizations.signupText,
+                      style: context.bodyMedium,
+                    ),
+                    TextButton(
+                      onPressed: () {},
+                      child: Text(
+                        context.localizations.signupButton,
+                        style: context.bodyMedium!.copyWith(
+                          color: context.colors.primary,
+                          fontWeight: .w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                32.verticalSpacing,
+                Row(
+                  children: [
+                    Expanded(
+                      child: Divider(
+                        color: context.provider.isDark
+                            ? DarkColors().stroke
+                            : LightColors().stroke,
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                      child: Text(
+                        context.localizations.or,
+                        style: context.bodyLarge!.copyWith(
+                          color: context.colors.primary,
+                          fontWeight: .w500,
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Divider(
+                        color: context.provider.isDark
+                            ? DarkColors().stroke
+                            : LightColors().stroke,
+                      ),
+                    ),
+                  ],
+                ),
+                24.verticalSpacing,
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: context.provider.isDark
+                        ? DarkColors().inputs
+                        : LightColors().inputs,
+                    side: BorderSide(
+                      color: context.provider.isDark
+                          ? DarkColors().stroke
+                          : LightColors().stroke,
+                    ),
+                  ),
+
+                  onPressed: () {},
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    spacing: 16,
+                    children: [
+                      Image.asset(AppStrings.imgGoogle, width: 24),
+                      Text(
+                        context.localizations.loginWithGoogle,
+                        style: context.labelSmall!.copyWith(
+                          fontWeight: .w500,
+                          color: context.colors.primary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
