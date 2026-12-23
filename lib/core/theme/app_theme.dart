@@ -85,5 +85,23 @@ class AppTheme {
       suffixIconColor: appColors.disable,
       hintStyle: TextStyle(color: appColors.secondary, fontSize: 16),
     ),
+
+    iconButtonTheme: IconButtonThemeData(
+      style: IconButton.styleFrom(foregroundColor: appColors.primary),
+    ),
+
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+      backgroundColor: appColors.primary,
+      foregroundColor: appColors.onPrimary,
+      shape: CircleBorder(),
+      // elevation: 0,
+    ),
+
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      backgroundColor: appColors.surface,
+      selectedItemColor: appColors.primary,
+      unselectedItemColor: appColors.disable,
+      type: BottomNavigationBarType.fixed,
+    ),
   );
 }

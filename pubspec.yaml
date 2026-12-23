@@ -45,6 +45,7 @@ dependencies:
   firebase_core: any
   firebase_auth:
   google_sign_in: ^7.2.0
+  iconsax_plus: ^1.0.0
 
 dev_dependencies:
   flutter_test:
@@ -73,6 +74,9 @@ flutter:
 
   assets:
     - assets/images/
+    - assets/images/dark/
+    - assets/images/light/
+
   # assets:
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg

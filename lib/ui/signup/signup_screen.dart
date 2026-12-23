@@ -56,9 +56,7 @@ class _SignupScreenState extends State<SignupScreen> {
             content: Text(context.localizations.userCreatedSuccessfully),
           ),
         );
-        if (user!.emailVerified) {
-          Navigator.pushReplacementNamed(context, AppRoutes.logIn);
-        }
+        Navigator.pushReplacementNamed(context, AppRoutes.logIn);
       } catch (e) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(

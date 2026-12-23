@@ -1,8 +1,10 @@
+import 'package:evently_app/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class AppConfigProvider extends ChangeNotifier {
   ThemeMode themeMode = ThemeMode.light;
   String locale = "en";
+  AppColors appColors = LightColors();
 
   bool get isDark => themeMode == ThemeMode.dark;
 
@@ -10,6 +12,11 @@ class AppConfigProvider extends ChangeNotifier {
 
   void changeTheme(ThemeMode theme) {
     themeMode = theme;
+    if (isDark) {
+      appColors = DarkColors();
+    } else {
+      appColors = LightColors();
+    }
     notifyListeners();
   }
 

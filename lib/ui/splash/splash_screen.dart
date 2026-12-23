@@ -20,7 +20,7 @@ class _SplashScreenState extends State<SplashScreen> {
     Future.delayed(Duration(seconds: 3), () {
       if (!mounted) return;
       if (AuthService.isUserLoggedIn()) {
-        Navigator.pushReplacementNamed(context, AppRoutes.signup);
+        Navigator.pushReplacementNamed(context, AppRoutes.home);
       } else {
         Navigator.pushReplacementNamed(context, AppRoutes.setup);
       }

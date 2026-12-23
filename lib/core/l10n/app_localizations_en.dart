@@ -115,4 +115,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signupWithGoogle => 'Sign up with Google';
+
+  @override
+  String get welcomeBack => 'Welcome Back ✨';
+
+  @override
+  String get emailNotVerified => 'Email Not Verified';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get favourite => 'Favourite';
+
+  @override
+  String get profile => 'Profile';
 }

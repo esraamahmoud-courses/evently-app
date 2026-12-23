@@ -35,5 +35,11 @@
   "hintEmail": "ادخل بريدك الالكتروني",
   "hintPassword": "ادخل كلمة المرور",
   "hintConfirmPassword": "تأكيد كلمة المرور",
-  "passwordsNotMatch": "كلمة المرور غير مطابقة"
+  "passwordsNotMatch": "كلمة المرور غير مطابقة",
+  "userCreatedSuccessfully": "تم إنشاء الحساب بنجاح",
+  "welcomeBack": "✨ اهلا بعودتك",
+  "emailNotVerified": "البريد الإلكتروني غير مُوثَّق",
+  "home": "الرئيسية",
+  "favourite": "المفضله",
+  "profile":"البروفايل"
 }

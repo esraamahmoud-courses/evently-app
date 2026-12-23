@@ -43,14 +43,22 @@ class _LoginScreenState extends State<LoginScreen> {
           _passwordController.text,
         );
         if (!mounted) return;
-
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            backgroundColor: Colors.green,
-            content: Text(context.localizations.loginSuccessfully),
-          ),
-        );
-        Navigator.pushReplacementNamed(context, AppRoutes.home);
+        if (user!.emailVerified) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              backgroundColor: Colors.green,
+              content: Text(context.localizations.loginSuccessfully),
+            ),
+          );
+          Navigator.pushReplacementNamed(context, AppRoutes.home);
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              backgroundColor: Colors.red,
+              content: Text(context.localizations.emailNotVerified),
+            ),
+          );
+        }
       } catch (e) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(

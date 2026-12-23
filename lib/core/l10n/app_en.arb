@@ -34,5 +34,10 @@
   "signupTitle": "Create your account",
   "signup": "Sign up",
   "alreadyHaveAccount":"Already have an account ?",
-  "signupWithGoogle": "Sign up with Google"
+  "signupWithGoogle": "Sign up with Google",
+  "welcomeBack": "Welcome Back ✨",
+  "emailNotVerified": "Email Not Verified",
+  "home": "Home",
+  "favourite": "Favourite",
+  "profile":"Profile"
 }

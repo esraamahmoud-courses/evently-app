@@ -2,6 +2,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 class AuthService {
+  static bool _isGoogleSignInInitialized = false;
+
   static Future<void> _initGoogleSignIn() async {
     if (_isGoogleSignInInitialized) return;
     await GoogleSignIn.instance.initialize(
@@ -59,5 +61,6 @@ class AuthService {
     return FirebaseAuth.instance.currentUser != null;
   }
 
-  static bool _isGoogleSignInInitialized = false;
+  static String get userName =>
+      FirebaseAuth.instance.currentUser?.displayName ?? "Guest";
 }

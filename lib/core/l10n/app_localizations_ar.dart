@@ -100,7 +100,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.';
 
   @override
-  String get userCreatedSuccessfully => 'User Created Successfully';
+  String get userCreatedSuccessfully => 'تم إنشاء الحساب بنجاح';
 
   @override
   String get loginSuccessfully => 'تم تسجيل الدخول بنجاح';
@@ -116,4 +116,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get signupWithGoogle => 'التسجيل بواسطة جوجل';
+
+  @override
+  String get welcomeBack => '✨ اهلا بعودتك';
+
+  @override
+  String get emailNotVerified => 'البريد الإلكتروني غير مُوثَّق';
+
+  @override
+  String get home => 'الرئيسية';
+
+  @override
+  String get favourite => 'المفضله';
+
+  @override
+  String get profile => 'البروفايل';
 }
