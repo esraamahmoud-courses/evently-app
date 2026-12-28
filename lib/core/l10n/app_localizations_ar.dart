@@ -131,4 +131,43 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get profile => 'البروفايل';
+
+  @override
+  String get addEventTitle => 'اضافة حدث';
+
+  @override
+  String get addEventFormTitle => 'العنوان';
+
+  @override
+  String get addEventFormTitleHint => 'عنوان الحدث';
+
+  @override
+  String get addEventFormDescription => 'الوصف';
+
+  @override
+  String get addEventFormDescriptionHint => 'وصف الحدث....';
+
+  @override
+  String get addEventButton => 'اضافة حدث';
+
+  @override
+  String get eventDate => 'تاريخ الحدث';
+
+  @override
+  String get chooseDate => 'اختر التاريخ';
+
+  @override
+  String get eventTime => 'وقت الحدث';
+
+  @override
+  String get chooseTime => 'اختر التوقيت';
+
+  @override
+  String get areYouSure => 'هل انت متأكد؟';
+
+  @override
+  String get yes => 'نعم';
+
+  @override
+  String get no => 'لا';
 }

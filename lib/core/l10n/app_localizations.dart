@@ -337,6 +337,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profile'**
   String get profile;
+
+  /// No description provided for @addEventTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Event'**
+  String get addEventTitle;
+
+  /// No description provided for @addEventFormTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get addEventFormTitle;
+
+  /// No description provided for @addEventFormTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Event Title'**
+  String get addEventFormTitleHint;
+
+  /// No description provided for @addEventFormDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get addEventFormDescription;
+
+  /// No description provided for @addEventFormDescriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Event Description....'**
+  String get addEventFormDescriptionHint;
+
+  /// No description provided for @addEventButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Event'**
+  String get addEventButton;
+
+  /// No description provided for @eventDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Event Date'**
+  String get eventDate;
+
+  /// No description provided for @chooseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'choose date'**
+  String get chooseDate;
+
+  /// No description provided for @eventTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Event Time'**
+  String get eventTime;
+
+  /// No description provided for @chooseTime.
+  ///
+  /// In en, this message translates to:
+  /// **'choose time'**
+  String get chooseTime;
+
+  /// No description provided for @areYouSure.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure?'**
+  String get areYouSure;
+
+  /// No description provided for @yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get no;
 }
 
 class _AppLocalizationsDelegate

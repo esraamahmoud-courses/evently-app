@@ -63,4 +63,6 @@ class AuthService {
 
   static String get userName =>
       FirebaseAuth.instance.currentUser?.displayName ?? "Guest";
+
+  static String get userId => FirebaseAuth.instance.currentUser?.uid ?? "";
 }

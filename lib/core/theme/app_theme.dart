@@ -57,6 +57,13 @@ class AppTheme {
       ),
     ),
 
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        foregroundColor: appColors.primary,
+        textStyle: TextStyle(fontWeight: .w400, fontSize: 14),
+      ),
+    ),
+
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: appColors.inputs,

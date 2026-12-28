@@ -46,6 +46,7 @@ dependencies:
   firebase_auth:
   google_sign_in: ^7.2.0
   iconsax_plus: ^1.0.0
+  cloud_firestore: ^7.3.0
 
 dev_dependencies:
   flutter_test:

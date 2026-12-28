@@ -5,6 +5,7 @@ import 'package:evently_app/core/theme/app_theme.dart';
 import 'package:evently_app/ui/forget_password/forget_password.dart';
 import 'package:evently_app/ui/home/home_screen.dart';
 import 'package:evently_app/ui/login/login_screen.dart';
+import 'package:evently_app/ui/manage_event/manage_events_screen.dart';
 import 'package:evently_app/ui/onboarding/onboarding_screen.dart';
 import 'package:evently_app/ui/setup/setup_screen.dart';
 import 'package:evently_app/ui/signup/signup_screen.dart';
@@ -54,6 +55,7 @@ class MyApp extends StatelessWidget {
             AppRoutes.signup: (_) => SignupScreen(),
             AppRoutes.home: (_) => HomeScreen(),
             AppRoutes.forgetPassword: (_) => ForgetPassword(),
+            AppRoutes.manageEvents: (_) => ManageEventsScreen(),
           },
           initialRoute: AppRoutes.splash,
         ),

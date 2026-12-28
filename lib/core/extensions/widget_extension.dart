@@ -14,4 +14,15 @@ extension PaddingExtension on Widget {
     padding: EdgeInsets.symmetric(horizontal: horizontal, vertical: vertical),
     child: this,
   );
+
+  Widget paddingOnly(double top, double right, double bottom, double left) =>
+      Padding(
+        padding: EdgeInsets.only(
+          top: top,
+          right: right,
+          bottom: bottom,
+          left: left,
+        ),
+        child: this,
+      );
 }

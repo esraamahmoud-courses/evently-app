@@ -1,4 +1,5 @@
 import 'package:evently_app/core/extensions/context_extension.dart';
+import 'package:evently_app/core/routes/app_routes.dart';
 import 'package:evently_app/core/theme/app_colors.dart';
 import 'package:evently_app/ui/home/tabs/home/home_tab.dart';
 import 'package:flutter/material.dart';
@@ -26,7 +27,9 @@ class _HomeScreenState extends State<HomeScreen> {
       extendBody: true,
       body: Column(children: [Expanded(child: taps[index])]),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+        onPressed: () {
+          Navigator.pushNamed(context, AppRoutes.manageEvents);
+        },
         child: Icon(Icons.add),
       ),
       bottomNavigationBar: ClipRRect(

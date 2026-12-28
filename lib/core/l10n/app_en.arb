@@ -39,5 +39,19 @@
   "emailNotVerified": "Email Not Verified",
   "home": "Home",
   "favourite": "Favourite",
-  "profile":"Profile"
+  "profile":"Profile",
+  "addEventTitle": "Add Event",
+  "addEventFormTitle": "Title",
+  "addEventFormTitleHint": "Event Title",
+  "addEventFormDescription": "Description",
+  "addEventFormDescriptionHint": "Event Description....",
+  "addEventButton": "Add Event",
+  "eventDate":"Event Date",
+  "chooseDate": "choose date",
+  "eventTime":"Event Time",
+  "chooseTime": "choose time",
+  "areYouSure": "Are you sure?",
+  "yes": "Yes",
+  "no": "No"
+
 }

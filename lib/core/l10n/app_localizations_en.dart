@@ -130,4 +130,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profile => 'Profile';
+
+  @override
+  String get addEventTitle => 'Add Event';
+
+  @override
+  String get addEventFormTitle => 'Title';
+
+  @override
+  String get addEventFormTitleHint => 'Event Title';
+
+  @override
+  String get addEventFormDescription => 'Description';
+
+  @override
+  String get addEventFormDescriptionHint => 'Event Description....';
+
+  @override
+  String get addEventButton => 'Add Event';
+
+  @override
+  String get eventDate => 'Event Date';
+
+  @override
+  String get chooseDate => 'choose date';
+
+  @override
+  String get eventTime => 'Event Time';
+
+  @override
+  String get chooseTime => 'choose time';
+
+  @override
+  String get areYouSure => 'Are you sure?';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
 }

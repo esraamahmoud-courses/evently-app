@@ -41,5 +41,18 @@
   "emailNotVerified": "البريد الإلكتروني غير مُوثَّق",
   "home": "الرئيسية",
   "favourite": "المفضله",
-  "profile":"البروفايل"
+  "profile":"البروفايل",
+  "addEventTitle": "اضافة حدث",
+  "addEventFormTitle": "العنوان",
+  "addEventFormTitleHint": "عنوان الحدث",
+  "addEventFormDescription": "الوصف",
+  "addEventFormDescriptionHint": "وصف الحدث....",
+  "addEventButton": "اضافة حدث",
+  "eventDate":"تاريخ الحدث",
+  "chooseDate": "اختر التاريخ",
+  "eventTime":"وقت الحدث",
+  "chooseTime": "اختر التوقيت",
+  "areYouSure": "هل انت متأكد؟",
+  "yes": "نعم",
+  "no": "لا"
 }
