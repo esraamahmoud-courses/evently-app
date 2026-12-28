@@ -169,4 +169,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get no => 'No';
+
+  @override
+  String get loading => 'Loading...';
+
+  @override
+  String get eventCreated => 'Event Created Successfully';
 }

@@ -170,4 +170,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get no => 'لا';
+
+  @override
+  String get loading => 'تحميل...';
+
+  @override
+  String get eventCreated => 'تم اضافة الحدث بنجاح';
 }

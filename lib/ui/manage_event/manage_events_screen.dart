@@ -1,5 +1,6 @@
 import 'package:evently_app/core/extensions/context_extension.dart';
 import 'package:evently_app/core/extensions/widget_extension.dart';
+import 'package:evently_app/core/utils/dialog_utils.dart';
 import 'package:evently_app/data/firebase/auth_service.dart';
 import 'package:evently_app/data/models/event.dart';
 import 'package:evently_app/data/models/event_category.dart';
@@ -158,7 +159,6 @@ class _ManageEventsScreenState extends State<ManageEventsScreen> {
                   );
                   currentTime = DateTime(time!.hour, time!.minute);
                   setState(() {});
-                  print(time);
                 },
                 child: Text(
                   currentTime == null
@@ -176,47 +176,124 @@ class _ManageEventsScreenState extends State<ManageEventsScreen> {
           ).paddingSymmetric(16, 0),
           FilledButton(
             onPressed: () {
-              if (currentDate != null &&
-                  currentTime != null &&
-                  titleController.text.isNotEmpty &&
-                  descriptionController.text.isNotEmpty) {
-                EventsDatabase.addEvent(
-                  Event(
-                    "",
-                    titleController.text,
-                    descriptionController.text,
-                    currentDate!,
-                    currentTime!,
-                    AuthService.userId,
-                    selectedCategory.id,
-                  ),
-                );
-              }
-              ;
-              // showDialog(
-              //   context: context,
-              //   barrierDismissible: true,
-              //   builder: (context) {
-              //     return AlertDialog(
-              //       title: Text(context.localizations.addEventTitle),
-              //       content: Text(context.localizations.areYouSure),
-              //       actions: [
-              //         TextButton(
-              //           onPressed: () {
-              //             Navigator.pop(context);
-              //           },
-              //           child: Text(context.localizations.yes),
-              //         ),
-              //         TextButton(
-              //           onPressed: () {
-              //             Navigator.pop(context);
-              //           },
-              //           child: Text(context.localizations.no),
-              //         ),
-              //       ],
+              DialogUtils.showAlertDialog(
+                context,
+                title: context.localizations.addEventTitle,
+                content: context.localizations.areYouSure,
+                posActionTitle: context.localizations.yes,
+                posAction: () async {
+                  if (currentDate != null &&
+                      currentTime != null &&
+                      titleController.text.isNotEmpty &&
+                      descriptionController.text.isNotEmpty) {
+                    try {
+                      DialogUtils.showLoading(context);
+                      await EventsDatabase.addEvent(
+                        Event(
+                          "",
+                          titleController.text,
+                          descriptionController.text,
+                          currentDate!,
+                          currentTime!,
+                          AuthService.userId,
+                          selectedCategory.id,
+                        ),
+                      );
+                      DialogUtils.showToast(
+                        context,
+                        context.localizations.eventCreated,
+                        false,
+                      );
+                      Navigator.pop(context);
+                    } catch (e) {
+                      DialogUtils.showToast(context, e.toString(), true);
+                    } finally {
+                      Navigator.pop(context);
+                    }
+                  }
+                },
+                negativeActionTitle: context.localizations.no,
+              );
+              // if (currentDate != null &&
+              //     currentTime != null &&
+              //     titleController.text.isNotEmpty &&
+              //     descriptionController.text.isNotEmpty) {
+              //   try {
+              //     DialogUtils.showLoading(context);
+              //     await EventsDatabase.addEvent(
+              //       Event(
+              //         "",
+              //         titleController.text,
+              //         descriptionController.text,
+              //         currentDate!,
+              //         currentTime!,
+              //         AuthService.userId,
+              //         selectedCategory.id,
+              //       ),
               //     );
-              //   },
-              // );
+              //   } catch (e) {
+              //     print(e);
+              //   } finally {
+              //     Navigator.pop(context);
+              //   }
+              // }
+              // ;
+              // if (currentDate != null &&
+              //     currentTime != null &&
+              //     titleController.text.isNotEmpty &&
+              //     descriptionController.text.isNotEmpty) {
+              //   showDialog(
+              //     context: context,
+              //     barrierDismissible: true,
+              //     builder: (context) {
+              //       return AlertDialog(
+              //         title: Text(context.localizations.addEventTitle),
+              //         content: Text(context.localizations.areYouSure),
+              //         actions: [
+              //           TextButton(
+              //             onPressed: () async {
+              //               try {
+              //                 await EventsDatabase.addEvent(
+              //                   Event(
+              //                     "",
+              //                     titleController.text,
+              //                     descriptionController.text,
+              //                     currentDate!,
+              //                     currentTime!,
+              //                     AuthService.userId,
+              //                     selectedCategory.id,
+              //                   ),
+              //                 );
+              //                 DialogUtils.showToast(
+              //                   context,
+              //                   context.localizations.eventCreated,
+              //                   false,
+              //                 );
+              //               } catch (e) {
+              //                 DialogUtils.showToast(
+              //                   context,
+              //                   e.toString(),
+              //                   true,
+              //                 );
+              //               } finally {
+              //                 Navigator.pop(context);
+              //               }
+              //
+              //               ;
+              //             },
+              //             child: Text(context.localizations.yes),
+              //           ),
+              //           TextButton(
+              //             onPressed: () {
+              //               Navigator.pop(context);
+              //             },
+              //             child: Text(context.localizations.no),
+              //           ),
+              //         ],
+              //       );
+              //     },
+              //   );
+              // }
             },
             child: Text(
               context.localizations.addEventButton,

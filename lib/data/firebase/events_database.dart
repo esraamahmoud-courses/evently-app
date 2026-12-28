@@ -20,4 +20,10 @@ class EventsDatabase {
     event.id = doc.id;
     await doc.set(event);
   }
+
+  static Future<List<Event>> getEvents() async {
+    var docs = await getCollectionReference().get();
+    var event = docs.docs.map((event) => event.data()).toList();
+    return event;
+  }
 }

@@ -52,6 +52,8 @@
   "chooseTime": "choose time",
   "areYouSure": "Are you sure?",
   "yes": "Yes",
-  "no": "No"
+  "no": "No",
+  "loading": "Loading...",
+  "eventCreated": "Event Created Successfully"
 
 }
